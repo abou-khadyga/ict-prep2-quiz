@@ -1,0 +1,1193 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1d4d2b">
+<title>امتحانات تكنولوجيا المعلومات والاتصالات — الصف الثاني الإعدادي</title>
+<style>
+:root{
+  --teal:#1d4d2b; --teal-2:#2a6b3c; --teal-deep:#12351c; --teal-ink:#1d4d2b;
+  --aqua:#3fae63; --aqua-2:#9ee0b4; --amber:#f2b23a; --amber-2:#ffd98a;
+  --cream:#f3fafb; --ink:#1d4d2b; --muted:#5c7d85; --line:rgba(6,71,79,.14);
+  --ok:#12795a; --bad:#a8261e; --radius:18px; --shadow:0 12px 30px rgba(3,35,40,.22);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  font-family:"Noto Kufi Arabic","Segoe UI",Tahoma,Arial,sans-serif;
+  background:
+    radial-gradient(900px 460px at 88% -120px, rgba(23,184,176,.30) 0%, transparent 62%),
+    radial-gradient(700px 420px at 4% 6%, rgba(242,178,58,.16) 0%, transparent 60%),
+    linear-gradient(165deg,#2a6b3c 0%,#12351c 55%,#12351c 100%);
+  color:var(--ink); min-height:100vh; padding:14px 12px 40px;
+}
+.wrap{max-width:760px;margin:0 auto}
+.card{background:var(--cream);border-radius:22px;box-shadow:var(--shadow);overflow:hidden;border:1px solid rgba(23,184,176,.35)}
+.topline{height:6px;background:linear-gradient(90deg,var(--aqua),var(--amber),var(--aqua))}
+
+/* header */
+.brand{display:flex;align-items:center;gap:12px;padding:14px 16px;background:linear-gradient(135deg,#1d4d2b,#2a6b3c);color:#fff;position:relative}
+.brand:after{content:"";position:absolute;inset:auto 0 0 0;height:3px;background:linear-gradient(90deg,var(--aqua),var(--amber-2),var(--aqua))}
+.crest{width:56px;height:64px;flex:0 0 56px;background:#fff;border-radius:12px;padding:3px;object-fit:contain}
+.brand h1{margin:0;font-size:16.5px;font-weight:800;line-height:1.4}
+.brand p{margin:3px 0 0;font-size:11.5px;color:#bfe9e6;font-weight:600}
+.brand .en{font-size:10.5px;color:#d7f2ef;font-weight:500;letter-spacing:.3px;direction:ltr;text-align:right;margin-top:2px}
+.hero{padding:18px 16px 20px;background:linear-gradient(160deg,#2a6b3c,#1d4d2b 60%,#12351c);color:#fff;border-bottom:3px solid var(--amber)}
+.hero h2{margin:0;font-size:24px;font-weight:900;line-height:1.4}
+.hero h2 .hl{color:var(--amber-2)}
+.hero .lead{margin:8px 0 0;font-size:13px;color:#9ee0b4;line-height:1.8}
+.hero .lead span{display:block}
+
+.pad{padding:16px}
+h2.sec{margin:0 0 6px;font-size:19px;color:var(--teal);font-weight:800}
+.sub{color:var(--muted);font-size:13.5px;margin:0 0 14px;line-height:1.8}
+label.lbl{display:block;font-size:15px;font-weight:800;color:var(--teal);margin:0 0 8px}
+.inp{display:block;width:100%;padding:17px 16px;border-radius:16px;border:2px solid #cfe2e5;background:#fff;
+  font-size:19px;font-weight:700;font-family:inherit;color:var(--ink);outline:none;min-height:62px}
+.inp::placeholder{font-weight:600;color:#9db4b9;font-size:17px}
+.inp:focus{border-color:var(--aqua);box-shadow:0 0 0 4px rgba(23,184,176,.2)}
+.exams{direction:ltr;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:6px}
+.ex{direction:rtl;border:1.5px solid var(--line);background:#fff;border-radius:16px;padding:13px 12px;cursor:pointer;text-align:right;font-family:inherit}
+.ex.on{border-color:var(--aqua);background:#effcfa;box-shadow:0 0 0 3px rgba(23,184,176,.18)}
+.ex b{display:block;font-size:14.5px;color:var(--teal);font-weight:800}
+.ex span{display:block;font-size:11.5px;color:var(--muted);margin-top:4px;line-height:1.6}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:16px;border-radius:16px;border:0;
+  background:linear-gradient(135deg,var(--teal-2),var(--teal));color:#fff;font-family:inherit;font-size:17px;font-weight:800;cursor:pointer;
+  box-shadow:0 8px 18px rgba(6,71,79,.28);margin-top:16px}
+.btn:disabled{opacity:.45;box-shadow:none;cursor:not-allowed}
+.btn.gold{background:linear-gradient(135deg,var(--amber),var(--amber-2));color:#3a2708;box-shadow:0 8px 18px rgba(242,178,58,.3)}
+.btn.ghost{background:#fff;color:var(--teal);border:1.5px solid var(--line);box-shadow:none}
+.btn.sm{padding:12px;font-size:14.5px;margin-top:10px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.hint{font-size:12px;color:var(--muted);margin:12px 0 0;line-height:1.8}
+
+/* quiz */
+.qtop{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 16px;background:#e9f6f6;border-bottom:1px solid var(--line);font-size:12.5px;color:var(--teal);font-weight:700}
+.qtop .exn{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pbar{height:8px;background:#dcecee;border-radius:99px;overflow:hidden;margin:0 16px 4px}
+.pbar i{display:block;height:100%;background:linear-gradient(90deg,var(--aqua),var(--amber));transition:width .25s}
+.sect{padding:14px 16px 0}
+.sect .badge{display:inline-block;background:var(--teal);color:#fff;font-size:11.5px;font-weight:700;padding:4px 10px;border-radius:99px}
+.sect h3{margin:8px 0 2px;font-size:15.5px;color:var(--teal);line-height:1.7}
+.sect .en{font-size:12px;color:var(--muted)}
+.qbox{padding:10px 16px 18px}
+.qtext{font-size:17.5px;line-height:1.95;color:var(--ink);font-weight:600;margin:8px 0 14px}
+.opts{display:grid;gap:10px}
+.opt{display:flex;align-items:center;gap:10px;width:100%;padding:14px;border-radius:14px;border:1.5px solid var(--line);background:#fff;
+  font-family:inherit;font-size:16px;font-weight:700;color:var(--ink);cursor:pointer;text-align:right}
+.opt .k{flex:0 0 28px;height:28px;border-radius:50%;background:#e8f2f3;color:var(--teal);display:grid;place-items:center;font-size:13px;font-weight:800}
+.opt.on{border-color:var(--aqua);background:#effcfa;box-shadow:0 0 0 3px rgba(23,184,176,.16)}
+.opt.on .k{background:var(--aqua);color:#12351c}
+.opt.big{justify-content:center;font-size:19px;font-weight:800;padding:18px}
+.opt.right{border-color:#12795a !important;background:#e9f8f1 !important;box-shadow:inset 0 0 0 2px #12795a}
+.clock{font-weight:900;color:var(--teal);direction:ltr;font-variant-numeric:tabular-nums}
+.clock.warn{color:var(--bad)}
+.nav{display:flex;gap:10px;padding:0 16px 18px}
+.nav .btn{margin-top:0}
+.revealbox{background:#e9f8f1;border:1.5px solid #2f9e63;border-radius:14px;padding:12px 14px;margin:12px 16px 2px;color:#14532d;font-size:15px;line-height:1.8}
+.revealbox b{color:#0f5132}
+
+/* result */
+.scorewrap{text-align:center;padding:6px 0 2px}
+.scorebig{font-size:58px;font-weight:900;color:var(--teal);line-height:1;direction:ltr}
+.scorebig small{font-size:22px;color:var(--muted);font-weight:800}
+.scoresub{color:var(--muted);font-size:14px;margin-top:8px;line-height:1.7}
+.breakdown{margin-top:14px;border-top:1px dashed var(--line);padding-top:10px}
+.brow{display:flex;justify-content:space-between;gap:8px;font-size:13px;padding:8px 0;border-bottom:1px dashed rgba(6,71,79,.1)}
+.brow b{color:var(--teal);font-weight:700}
+.brow .m{direction:ltr;font-weight:800;color:var(--ink)}
+.brow .m.bad{color:var(--bad)}
+.review{margin:18px 0 6px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.rvh{font-weight:800;color:var(--teal);font-size:14.5px;margin-bottom:10px}
+.rvi{border-top:1px dashed var(--line);padding:9px 0;font-size:13.5px;line-height:1.8}
+.rvq{color:var(--ink);font-weight:700;margin-bottom:3px}
+.rvm{color:var(--bad)}
+.rva{color:var(--ok);font-weight:700}
+canvas{max-width:100%;height:auto;border-radius:14px;box-shadow:var(--shadow);display:block;margin:0 auto;border:1px solid rgba(23,184,176,.4)}
+.linkbox{background:#fff;border:1px dashed var(--aqua);border-radius:12px;padding:10px;font-size:12px;direction:ltr;word-break:break-all;color:var(--teal);margin-top:10px}
+.toast{position:fixed;inset:auto 0 18px 0;margin:0 auto;width:max-content;max-width:90%;background:#1d4d2b;color:#fff;padding:11px 16px;border-radius:99px;font-size:13px;opacity:0;transform:translateY(12px);transition:.25s;pointer-events:none;z-index:99}
+.toast.on{opacity:1;transform:none}
+.spin{display:inline-block;width:16px;height:16px;border:2.5px solid #cfe0e2;border-top-color:var(--teal);border-radius:50%;animation:sp .8s linear infinite;vertical-align:-3px}
+@keyframes sp{to{transform:rotate(360deg)}}
+.empty{text-align:center;color:var(--muted);font-size:13.5px;padding:16px}
+
+/* leaderboard */
+.lbhead{background:linear-gradient(135deg,#1d4d2b,#2a6b3c 60%,#0f8f86);color:#fff;padding:18px 16px 20px;text-align:center;position:relative}
+.lbhead:after{content:"";position:absolute;inset:auto 0 0 0;height:5px;background:linear-gradient(90deg,var(--aqua),var(--amber-2),var(--aqua))}
+.lbhead .lbtitle{font-size:22px;font-weight:900}
+.lbhead .lbsub{font-size:11.5px;color:#9ee0b4;margin-top:5px;font-weight:600;line-height:1.7}
+.lbsel{width:100%;margin:6px 0 6px;padding:13px 14px;border-radius:14px;border:1.5px solid #cfe2e5;background:#fff;font:inherit;font-size:14.5px;font-weight:800;color:var(--teal);text-align:center;text-align-last:center}
+.lbcur{text-align:center;font-size:12.5px;color:var(--teal-2);margin:6px 0 2px;font-weight:700;line-height:1.7}
+.lbunit{font-size:11.5px;color:var(--muted);font-weight:600}
+.podium{display:flex;align-items:flex-end;justify-content:center;gap:8px;margin:18px 0 6px;min-height:132px}
+.pod{flex:1 1 0;max-width:118px;background:#fff;border:1.5px solid #dcecee;border-radius:18px 18px 10px 10px;padding:10px 6px;text-align:center;box-shadow:0 12px 26px rgba(3,35,40,.1)}
+.pod .pmedal{width:30px;height:30px;margin:0 auto;border-radius:50%;background:#e6f5f4;color:var(--teal);font-weight:900;font-size:14px;display:flex;align-items:center;justify-content:center}
+.pod.p1 .pmedal{background:linear-gradient(135deg,#f2b23a,#ffd98a);color:#4a2c00}
+.pod.p2 .pmedal{background:linear-gradient(135deg,#e2e8f0,#cbd5e1);color:#334155}
+.pod.p3 .pmedal{background:linear-gradient(135deg,#fbd5b5,#f0a97a);color:#7a3d10}
+.pod .pname{font-size:10.5px;font-weight:800;color:var(--ink);margin-top:6px;line-height:1.35;overflow-wrap:anywhere}
+.pod .pscore{font-size:13px;font-weight:900;color:var(--teal-2);margin-top:3px;white-space:nowrap}
+.pod.p1{background:linear-gradient(180deg,#fffdf3,#fff6da);border-color:#f5d67a;padding-bottom:18px;transform:translateY(-10px)}
+.pod.p2{background:linear-gradient(180deg,#f8fafc,#eef2f7);border-color:#d7dee8}
+.pod.p3{background:linear-gradient(180deg,#fff7f0,#ffeede);border-color:#f0c9a8}
+.lbpanel{background:#fff;border:1.5px solid #dcecee;border-radius:18px;overflow:hidden;margin-top:6px}
+.lbpanel-h{display:flex;justify-content:space-between;padding:9px 14px;background:#e9f6f6;color:var(--teal);font-size:11.5px;font-weight:800}
+.lboard{display:flex;flex-direction:column}
+.lrow{display:flex;align-items:center;gap:8px;padding:11px 10px;border-top:1px solid #eef6f6;background:#fff}
+.lrow .rk{width:26px;height:26px;border-radius:50%;background:#e8f2f3;color:var(--teal);font-weight:900;font-size:12px;display:flex;align-items:center;justify-content:center;flex:0 0 26px}
+.lrow .nm{flex:1 1 auto;min-width:0;font-size:13px;font-weight:800;color:var(--ink);overflow-wrap:anywhere;line-height:1.4}
+.lrow .ex2{font-size:10px;color:#8aa0a5;font-weight:600;margin-top:2px}
+.lrow .sc{flex:0 0 auto;font-size:12.5px;font-weight:900;color:var(--teal-2);white-space:nowrap;direction:ltr}
+.lrow.g1 .rk{background:#fde68a;color:#7c4a03}
+.lrow.g2 .rk{background:#e2e8f0;color:#334155}
+.lrow.g3 .rk{background:#fbd5b5;color:#8a4b16}
+.lbnote{font-size:11.5px;color:#8aa0a5;text-align:center;margin:12px 0 14px;line-height:1.8}
+.foot{text-align:center;font-size:11.5px;color:#9ee0b4;margin-top:14px;line-height:1.9}
+.foot b{color:var(--amber-2)}
+@media(max-width:420px){ .brand h1{font-size:15px} .scorebig{font-size:48px} }
+
+.exwrap{display:flex;flex-direction:column;gap:6px}
+.exw{background:transparent;border:1px dashed var(--line);border-radius:12px;padding:8px 10px;
+  font-family:inherit;font-size:12px;color:var(--muted);cursor:pointer}
+.exw:hover{color:var(--teal-2);border-color:var(--aqua)}
+.rva{margin-top:6px;font-size:13px;color:var(--ok);line-height:1.9}
+.rva b{color:var(--teal-2)}
+.wcode{direction:ltr;text-align:left;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;
+  background:#f4f7f8;border-radius:8px;padding:8px 10px;margin-top:6px;white-space:pre-wrap;color:#12333a}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="card">
+    <div class="topline"></div>
+    <div class="brand">
+      <div>
+        <h1>أخبار قرية شدموه لحظة بلحظة</h1>
+        <p>مراجعة نصف العام · تكنولوجيا المعلومات والاتصالات</p>
+      </div>
+    </div>
+    <div class="hero" id="hero">
+      <h2>امتحانات <span class="hl">تكنولوجيا المعلومات والاتصالات</span></h2>
+      <p class="lead"><span>الصف الثاني الإعدادي — مراجعة نصف العام.</span><span>٥ اختبارات · ٨ أسئلة بدرجات · والأسئلة المقالية كاملة.</span></p>
+    </div>
+    <div id="app"></div>
+  </div>
+  <div class="foot">تنفيذ <b>أبو القاسم</b></div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ================== بيانات ================== */
+const LOGO = "";
+const API = "https://script.google.com/macros/s/AKfycbyCrE_YLEtNYGK6YIkTnPhSLc2aWftGP77FECvY-7zoIg-bVzqhSAFilAdNg8b4-Qe9Yw/exec";
+const PREFIX = "ictp2-";
+const EXAM_MINUTES = 30;
+const VIDEO_URL = "";
+const EXAMS = [
+ {
+  "id": "e1",
+  "no": 1,
+  "title": "الاختبار الأول",
+  "sections": [
+   {
+    "t": "mcq",
+    "ar": "السؤال الأول",
+    "title": "اختر الإجابة الصحيحة من بين الاختيارات التالية:",
+    "marks": 4,
+    "items": [
+     {
+      "q": "التقنية التي تسمح للأجهزة بالاتصال بالإنترنت وتبادل البيانات هي ...................",
+      "opts": [
+       "الواقع الافتراضي VR",
+       "إنترنت الأشياء IoT",
+       "الروبوتات Robotics",
+       "الذكاء الاصطناعي AI"
+      ],
+      "ans": 1
+     },
+     {
+      "q": "ما هو الهدف الأساسي من هجمات الحرمان من الخدمة الموزعة (DDoS)؟",
+      "opts": [
+       "التجسس على الاتصالات",
+       "نشر معلومات كاذبة",
+       "سرقة بيانات المستخدمين",
+       "تعطيل موقع ويب أو خدمة عبر الإنترنت"
+      ],
+      "ans": 3
+     },
+     {
+      "q": "ما التركيز الأساسي لتصميم تجربة المستخدم (UX)؟",
+      "opts": [
+       "الألوان والخطوط المستخدمة",
+       "سرعة تحميل الموقع",
+       "الجاذبية البصرية للتصميم",
+       "سهولة استخدام المنتج وفعاليته"
+      ],
+      "ans": 3
+     },
+     {
+      "q": "الأوامر النصية التي نكتبها لأداة الذكاء الاصطناعي لإنشاء الموقع تُسمّى ...................",
+      "opts": [
+       "المحدد Selector",
+       "الموجه Prompt",
+       "الوسم Tag",
+       "البروتوكول Protocol"
+      ],
+      "ans": 1
+     }
+    ]
+   },
+   {
+    "t": "tf",
+    "ar": "السؤال الثاني",
+    "title": "ضع علامة (✓) أمام العبارة الصحيحة، وعلامة (✗) أمام العبارة غير الصحيحة:",
+    "marks": 4,
+    "items": [
+     {
+      "q": "البيانات الضخمة يمكن معالجتها بسهولة وكفاءة باستخدام برنامج Excel التقليدي.",
+      "ans": "F"
+     },
+     {
+      "q": "تُشير خاصية الصحة (Veracity) في البيانات الضخمة إلى موثوقية البيانات وجودتها.",
+      "ans": "T"
+     },
+     {
+      "q": "تم إنشاء لغة CSS لتسهيل تنسيق صفحات الويب وفصل التنسيق عن المحتوى.",
+      "ans": "T"
+     },
+     {
+      "q": "عند تغيير تنسيق في ملف CSS الخارجي، لا يتأثر شكل الصفحات المرتبطة به.",
+      "ans": "F"
+     }
+    ]
+   }
+  ],
+  "written": [
+   {
+    "q": "نوع من البرامج الضارة يقوم بتشفير ملفاتك أو قفل أجهزتك ويطلب دفع مبلغ من المال لاستعادة الوصول إليها.",
+    "a": "برامج الفدية RansomWare."
+   },
+   {
+    "q": "اذكر بالترتيب مراحل معالجة البيانات الضخمة.",
+    "a": "1- تجميع البيانات الضخمة. 2- تخزين البيانات. 3- تنظيف البيانات. 4- تحليل البيانات. 5- استخلاص النتائج."
+   },
+   {
+    "q": "يجب الحفاظ على مبدأ «التناسق» (Consistency) في تصميم واجهات المواقع والتطبيقات. اشرح.",
+    "a": "للحفاظ على نفس الأسلوب والشكل واللون في جميع أنحاء التطبيق أو الموقع مما يجعل العناصر مألوفة للمستخدم."
+   },
+   {
+    "q": "اذكر اثنين من فوائد لغة تنسيق صفحات الويب (CSS).",
+    "a": "فصل التصميم عن المحتوى – سهولة التعديل."
+   },
+   {
+    "q": "استخرج من الكود h1 {Color:brown;font-size:24px;} المحدد (Selector) والخاصية وقيمتها.",
+    "a": "1- المحدد (Selector): h1. 2- الخاصية وقيمتها: الخاصية Color وقيمتها brown."
+   }
+  ]
+ },
+ {
+  "id": "e2",
+  "no": 2,
+  "title": "الاختبار الثاني",
+  "sections": [
+   {
+    "t": "mcq",
+    "ar": "السؤال الأول",
+    "title": "اختر الإجابة الصحيحة من بين الاختيارات التالية:",
+    "marks": 4,
+    "items": [
+     {
+      "q": "أي من الأساليب التالية تُعتبر من أساليب الهندسة الاجتماعية؟",
+      "opts": [
+       "استخدام برامج لاختراق كلمات المرور",
+       "خداع الأشخاص للكشف عن معلوماتهم",
+       "إرسال فيروسات بالبريد",
+       "استغلال ثغرات البرامج"
+      ],
+      "ans": 1
+     },
+     {
+      "q": "ما التركيز الأساسي لتصميم واجهة المستخدم (UI)؟",
+      "opts": [
+       "رضا المستخدم عن المنتج",
+       "سهولة التنقل في التطبيق",
+       "تنظيم المعلومات منطقياً",
+       "المظهر الجذاب والمرئي للمنتج"
+      ],
+      "ans": 3
+     },
+     {
+      "q": "أي من الأمثلة التالية يوضح تصميم تنقل مريح (Navigation) في المواقع؟",
+      "opts": [
+       "شريط بحث في مكان واضح",
+       "قائمة رئيسية بأزرار واضحة",
+       "روابط واضحة في نهاية الصفحة",
+       "قائمة بعناصر متداخلة وغير منظمة"
+      ],
+      "ans": 3
+     },
+     {
+      "q": "في كود تنسيق صفحات الويب CSS، يحدد الـ... العنصر أو مجموعة العناصر التي ستُطبق عليها التنسيقات.",
+      "opts": [
+       "الوسم Link",
+       "المحدد Selector",
+       "القيمة Value",
+       "الخاصية Property"
+      ],
+      "ans": 1
+     }
+    ]
+   },
+   {
+    "t": "tf",
+    "ar": "السؤال الثاني",
+    "title": "ضع علامة (✓) أمام العبارة الصحيحة، وعلامة (✗) أمام العبارة غير الصحيحة:",
+    "marks": 4,
+    "items": [
+     {
+      "q": "الأجهزة المتصلة بالإنترنت (IoT) تُعتبر مصدراً من مصادر البيانات الضخمة.",
+      "ans": "T"
+     },
+     {
+      "q": "تعتمد تطبيقات الرؤية الحاسوبية (Computer Vision) على مجموعات بيانات ضخمة من الصور والفيديوهات لتدريب نماذجها.",
+      "ans": "T"
+     },
+     {
+      "q": "لا يزال الطريقة المفضلة لتنسيق النصوص في صفحات HTML الحديثة وسم <font>.",
+      "ans": "F"
+     },
+     {
+      "q": "يمكن للملف الخارجي CSS أن يحتوي على وسوم HTML بداخله.",
+      "ans": "F"
+     }
+    ]
+   }
+  ],
+  "written": [
+   {
+    "q": "اكتب المصطلح التكنولوجي: شبكة من الأجهزة المخترقة يتم التحكم فيها عن بُعد وتُستخدم في هجمات الحرمان من الخدمة الموزعة (DDoS).",
+    "a": "الشبكات الروبوتية Botnets."
+   },
+   {
+    "q": "قارن بين: البيانات الهيكلية (Structured Data) والبيانات غير الهيكلية (Unstructured Data) مع ذكر مثال لكل منهما.",
+    "a": "البيانات الهيكلية: منظمة في جداول وصفوف وأعمدة (مثل بيانات العملاء). البيانات غير الهيكلية: لا تأتي في شكل منظم (مثل الصور والفيديوهات والمنشورات على فيسبوك)."
+   },
+   {
+    "q": "وضّح دور كل من (IoT) و (AI) و (Robotics) في مواجهة مشكلة نقص المياه والجفاف في الزراعة.",
+    "a": "IoT: تقيس رطوبة التربة والحاجة للماء. AI: يحسب كمية الماء المناسبة. Robotics: تروي الأرض تلقائياً."
+   },
+   {
+    "q": "ما وظيفة الأمر &copy;؟",
+    "a": "يُستخدم لتمثيل رمز حقوق النشر ©."
+   },
+   {
+    "q": "أكمل الكود التالي لإنشاء قسم (Section) يحتوي على عنوان فرعي باسم (أنشطة المدرسة): <section> ......... <h2>أنشطة المدرسة</h2> ......... </section>",
+    "a": "الكود مكتمل كما هو: <section> ثم <h2>أنشطة المدرسة</h2> ثم </section> — لا يحتاج أي إضافة."
+   }
+  ]
+ },
+ {
+  "id": "e3",
+  "no": 3,
+  "title": "الاختبار الثالث",
+  "sections": [
+   {
+    "t": "mcq",
+    "ar": "السؤال الأول",
+    "title": "اختر الإجابة الصحيحة من بين الاختيارات التالية:",
+    "marks": 4,
+    "items": [
+     {
+      "q": "ما الاسم الذي يُطلق على الأنظمة التي تجمع بين IoT و AI و Robotics؟",
+      "opts": [
+       "الأنظمة الذكية المترابطة",
+       "الأنظمة الميكانيكية",
+       "الأنظمة اليدوية",
+       "الأنظمة التقليدية"
+      ],
+      "ans": 0
+     },
+     {
+      "q": "ماذا يعني مصطلح «التحديثات الأمنية»؟",
+      "opts": [
+       "إضافة ميزات جديدة للبرامج",
+       "تغيير شكل نظام التشغيل",
+       "تسريع التطبيقات",
+       "إصلاح الثغرات الأمنية في البرامج والأجهزة"
+      ],
+      "ans": 3
+     },
+     {
+      "q": "أي من التالي يُعتبر مبدأً أساسياً في تصميم تجربة المستخدم (UX)؟",
+      "opts": [
+       "توفير تنقل واضح وسهل للمستخدم",
+       "استخدام خطوط مزخرفة لجذب الانتباه",
+       "استخدام أكبر عدد من الألوان",
+       "وضع معلومات كثيرة في صفحة واحدة"
+      ],
+      "ans": 0
+     },
+     {
+      "q": "لعمل تنسيق موحد لجميع صفحات موقع ويب كبير بأقل جهد، يُفضّل استخدام تنسيقات CSS ...................",
+      "opts": [
+       "Inline المضمنة",
+       "Internal الداخلية",
+       "External الخارجية",
+       "Manual اليدوية"
+      ],
+      "ans": 2
+     }
+    ]
+   },
+   {
+    "t": "tf",
+    "ar": "السؤال الثاني",
+    "title": "ضع علامة (✓) أمام العبارة الصحيحة، وعلامة (✗) أمام العبارة غير الصحيحة:",
+    "marks": 4,
+    "items": [
+     {
+      "q": "جميع البيانات التي يتم الحصول عليها بواسطة وسائل التواصل الاجتماعي تكون موثقة وصحيحة.",
+      "ans": "F"
+     },
+     {
+      "q": "البيانات الضخمة هي المادة الخام التي يتغذى عليها الذكاء الاصطناعي ليتعلم.",
+      "ans": "T"
+     },
+     {
+      "q": "استخدام خطوط مزخرفة بكثرة يحسّن من وضوح النصوص في تصميم واجهة المستخدم (UI).",
+      "ans": "F"
+     },
+     {
+      "q": "المتصفح يُحمّل ملف CSS الخارجي مرة واحدة فقط ثم يستخدم النسخة المحفوظة لديه لتسريع التحميل.",
+      "ans": "T"
+     }
+    ]
+   }
+  ],
+  "written": [
+   {
+    "q": "نوع متقدم من التصيد الاحتيالي يستهدف أشخاصاً محددين أو مؤسسات معينة برسائل شخصية ومقنعة.",
+    "a": "التصيد الاحتيالي الموجه."
+   },
+   {
+    "q": "اذكر ثلاثاً من الخصائص الخمس للبيانات الضخمة (Vs5).",
+    "a": "الحجم – السرعة – التنوع."
+   },
+   {
+    "q": "اذكر ثلاثة من المبادئ الأساسية في تصميم واجهة المستخدم (UI).",
+    "a": "الألوان – الخطوط – التخطيط."
+   },
+   {
+    "q": "اذكر أربعاً من الخصائص التي يجب أن يتميز بها موقعك الإلكتروني ليكون ناجحاً.",
+    "a": "البساطة – الخصوصية والأمان – التحديث المستمر – يتوافق مع جميع أنواع الأجهزة."
+   },
+   {
+    "q": "اكتب الصيغة العامة لكود CSS.",
+    "a": "Selector{Property:Value;}."
+   }
+  ]
+ },
+ {
+  "id": "e4",
+  "no": 4,
+  "title": "الاختبار الرابع",
+  "sections": [
+   {
+    "t": "mcq",
+    "ar": "السؤال الأول",
+    "title": "اختر الإجابة الصحيحة من بين الاختيارات التالية:",
+    "marks": 4,
+    "items": [
+     {
+      "q": "ما هو الدور الرئيسي لأجهزة الاستشعار (Sensors) في إنترنت الأشياء (IoT)؟",
+      "opts": [
+       "إصلاح الشبكات",
+       "جمع البيانات ونقلها",
+       "تشغيل الأجهزة يدوياً",
+       "إرسال رسائل نصية"
+      ],
+      "ans": 1
+     },
+     {
+      "q": "أي مما يلي يُعد من أساليب الهندسة الاجتماعية ويعتمد على تقديم شيء جذاب كقرص USB مجاني يحتوي على برنامج ضار؟",
+      "opts": [
+       "انتحال الشخصية Pretexting",
+       "الاستدراج Baiting",
+       "التشفير Encryption",
+       "التحليل التنبؤي"
+      ],
+      "ans": 1
+     },
+     {
+      "q": "أي من الأمثلة التالية يوضح استخدام ألوان غير متناسقة في تصميم UI؟",
+      "opts": [
+       "الكثير من الألوان الصارخة بشكل عشوائي",
+       "تدرجات لونية بسيطة",
+       "الأبيض مع لون ثانوي هادئ",
+       "ألوان متكاملة"
+      ],
+      "ans": 0
+     },
+     {
+      "q": "يُستخدم الوسم <div class=\"container\"> في صفحة HTML لـ ...................",
+      "opts": [
+       "صورة متحركة",
+       "حاوية لتنظيم وتجميع محتوى الصفحة",
+       "عنوان فرعي",
+       "رابط خارجي"
+      ],
+      "ans": 1
+     }
+    ]
+   },
+   {
+    "t": "tf",
+    "ar": "السؤال الثاني",
+    "title": "ضع علامة (✓) أمام العبارة الصحيحة، وعلامة (✗) أمام العبارة غير الصحيحة:",
+    "marks": 4,
+    "items": [
+     {
+      "q": "تُعد رسائل البريد الإلكتروني مثلاً جيداً للبيانات شبه الهيكلية (Semi-Structured Data).",
+      "ans": "T"
+     },
+     {
+      "q": "عملية استخلاص المعلومات تتم قبل مرحلة تحليل البيانات الضخمة.",
+      "ans": "F"
+     },
+     {
+      "q": "القائمة الرئيسية بأزرار واضحة تُعتبر مثالاً على تصميم تنقل (Navigation) جيد.",
+      "ans": "T"
+     },
+     {
+      "q": "من خلال لغة CSS يمكن جعل تصميم الصفحة متجاوباً Responsive مع مختلف أحجام الشاشات.",
+      "ans": "T"
+     }
+    ]
+   }
+  ],
+  "written": [
+   {
+    "q": "فن خداع الأشخاص لجعلهم يكشفون عن معلومات سرية أو يقومون بأفعال تعرضهم للخطر.",
+    "a": "الهندسة الاجتماعية."
+   },
+   {
+    "q": "اذكر اثنين من استخدامات البيانات الضخمة في حياتنا اليومية.",
+    "a": "التعلم الآلي والتعلم العميق – التجارة الإلكترونية."
+   },
+   {
+    "q": "كيف تساعد الأنظمة الذكية المترابطة في مواجهة مشكلة تلوث الهواء؟",
+    "a": "IoT: تقيس نسبة الغازات الضارة. AI: يحدد الأماكن الملوثة ويقترح تقليل السيارات. الروبوتات: تقوم بزراعة النباتات وتنقية الهواء."
+   },
+   {
+    "q": "اذكر ثلاثة من المبادئ الأساسية التي يجب مراعاتها في تصميم تجربة المستخدم (UX).",
+    "a": "سهولة التنقل – الوضوح – التناسق."
+   },
+   {
+    "q": "أكمل الكود التالي لتحديد لون خلفية الشريط العلوي header بالأزرق ولون الخط أبيض: header{ padding:10px; color: white.; background-color: ..........; }",
+    "a": "blue."
+   }
+  ]
+ },
+ {
+  "id": "e5",
+  "no": 5,
+  "title": "الاختبار الخامس",
+  "sections": [
+   {
+    "t": "mcq",
+    "ar": "السؤال الأول",
+    "title": "اختر الإجابة الصحيحة من بين الاختيارات التالية:",
+    "marks": 4,
+    "items": [
+     {
+      "q": "كيف يمكن للأنظمة الذكية المساعدة في مواجهة ذوبان الجليد في القطبين؟",
+      "opts": [
+       "مراقبة معدل الذوبان واقتراح حلول",
+       "تجاهل المشكلة",
+       "إذابة الجليد بسرعة",
+       "زيادة درجة الحرارة"
+      ],
+      "ans": 0
+     },
+     {
+      "q": "لماذا تُعتبر سهولة الاستخدام مهمة في تصميم تجربة المستخدم (UX)؟",
+      "opts": [
+       "لزيادة رضا المستخدم وتفاعله مع المنتج",
+       "لجعل التصميم يبدو احترافياً فقط",
+       "لتسريع الجهاز",
+       "لتقليل تكلفة التطوير"
+      ],
+      "ans": 0
+     },
+     {
+      "q": "ما هي وظيفة الملف Style.css في مشروع تصميم موقع المدرسة؟",
+      "opts": [
+       "تخزين كود صفحة المدرسة",
+       "تخزين كود صفحة الطالب",
+       "تخزين صور الطلاب",
+       "تخزين كود تنسيق الصفحتين معاً"
+      ],
+      "ans": 0
+     },
+     {
+      "q": "أداة ذكاء اصطناعي نستخدمها لإنشاء مواقع الويب دون مهارات تقنية هي ...................",
+      "opts": [
+       "Excel",
+       "Jimdo Dolphin",
+       "Paint",
+       "Notepad"
+      ],
+      "ans": 1
+     }
+    ]
+   },
+   {
+    "t": "tf",
+    "ar": "السؤال الثاني",
+    "title": "ضع علامة (✓) أمام العبارة الصحيحة، وعلامة (✗) أمام العبارة غير الصحيحة:",
+    "marks": 4,
+    "items": [
+     {
+      "q": "برامج الفدية (Ransomware) تقوم بإتلاف جهازك المادي بشكل دائم.",
+      "ans": "F"
+     },
+     {
+      "q": "تتيح البيانات الضخمة تدريب نماذج الذكاء الاصطناعي على سيناريوهات واسعة مما يقلل من مشكلة التجهيز الزائد (Overfitting).",
+      "ans": "T"
+     },
+     {
+      "q": "الجاذبية البصرية لواجهة المستخدم (UI) تؤثر على الانطباع الأول للمستخدم.",
+      "ans": "T"
+     },
+     {
+      "q": "في كود CSS، الـ Selector يحدد الخصائص مثل (اللون) و (الحجم).",
+      "ans": "F"
+     }
+    ]
+   }
+  ],
+  "written": [
+   {
+    "q": "أسلوب من أساليب الهندسة الاجتماعية يقوم فيه المهاجم بإنشاء قصة وهمية لخداع الضحية.",
+    "a": "انتحال الشخصية."
+   },
+   {
+    "q": "اذكر اثنين من فوائد استخدام البيانات الضخمة في مجال التجارة الإلكترونية.",
+    "a": "فهم سلوك العملاء – تحسين التوصيات."
+   },
+   {
+    "q": "ما المقصود بمعالجة اللغة الطبيعية (NLP)؟ واذكر مثالاً على نماذجها.",
+    "a": "تطبيقات ذكاء اصطناعي تتعامل مع بيانات نصية ضخمة لفهم اللغة البشرية وتوليدها بدقة مثل GPT."
+   },
+   {
+    "q": "اذكر ثلاثة من الأسباب التي تجعل امتلاك موقع إلكتروني أمراً مهماً في عالمنا الرقمي.",
+    "a": "منصة للتعبير عن النفس – وسيلة للتواصل مع العالم – عرض المشاريع المدرسية."
+   },
+   {
+    "q": "أكمل الكود التالي لإدراج صورة باسم st.jpg بعرض 300 وارتفاع 200: <img ......=\"st.jpg\" width=\"300\" height=\"200\">",
+    "a": "src"
+   }
+  ]
+ }
+];
+
+const LETTERS = ["أ","ب","ج","د"];
+const BLOCKED_IDS = [];
+
+/* ================== أدوات ================== */
+const state = { name:"", examId:"", answers:{}, revealed:{}, i:0, result:null, view:"start", deadline:0 };
+const logoImg = new Image(); logoImg.src = LOGO;
+let clockH = null;
+const $ = (s,r=document)=>r.querySelector(s);
+const showHero = on => { const h=$("#hero"); if(h) h.style.display = on ? "" : "none"; };
+const app = $("#app");
+const AR = ["٠","١","٢","٣","٤","٥","٦","٧","٨","٩"];
+const ar = n => String(n).replace(/\d/g, d=>AR[+d]);
+const esc = s => String(s==null?"":s).replace(/[&<>"']/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function toast(m){ const t=$("#toast"); t.textContent=m; t.classList.add("on"); clearTimeout(t._h); t._h=setTimeout(()=>t.classList.remove("on"),2600); }
+const examById = id => EXAMS.find(e=>e.id===id);
+const itemsOf = ex => { const out=[]; ex.sections.forEach((s,si)=>s.items.forEach((it,ii)=>out.push({s,it,si,ii,key:si+"-"+ii}))); return out; };
+const itemMarks = s => s.marks / s.items.length;
+const markWord = m => (m===1 ? "درجة واحدة" : (m===2 ? "درجتان" : ar(m)+" درجات"));
+const isRight = (it,s,v) => v!==undefined && v!==null && v!=="" && String(v)===String(it.ans);
+function correctText(s,it){
+  if(s.t==="tf") return it.ans==="T" ? "صح ✓" : "غلط ✗";
+  if(s.t==="mcq") return LETTERS[+it.ans] + ") " + (it.opts[+it.ans]||"");
+  return String(it.ans);
+}
+
+/* ================== API ================== */
+function api(params){
+  return new Promise((resolve,reject)=>{
+    if(!API){ reject(new Error("no-api")); return; }
+    const qs = new URLSearchParams(params).toString();
+    const cb = "cb_" + Math.random().toString(36).slice(2);
+    const s = document.createElement("script");
+    let done=false;
+    const clean = ()=>{ try{ delete window[cb]; }catch(e){ window[cb]=undefined; } s.remove(); };
+    const timer = setTimeout(()=>{ if(done) return; done=true; clean();
+      fetch(API+"?"+qs).then(r=>r.json()).then(resolve).catch(reject);
+    }, 9000);
+    window[cb] = data => { if(done) return; done=true; clearTimeout(timer); clean(); resolve(data); };
+    s.onerror = ()=>{ if(done) return; done=true; clearTimeout(timer); clean(); reject(new Error("net")); };
+    s.src = API + "?" + qs + "&callback=" + cb;
+    document.body.appendChild(s);
+  });
+}
+
+/* ================== الساعة ================== */
+function startClock(){
+  stopClock();
+  if(!state.deadline) state.deadline = Date.now() + EXAM_MINUTES*60000;
+  const tick = ()=>{
+    const left = Math.max(0, state.deadline - Date.now());
+    const m = Math.floor(left/60000), s2 = Math.floor((left%60000)/1000);
+    const el = $("#clock");
+    if(el){
+      el.textContent = "⏱ " + String(m).padStart(2,"0") + ":" + String(s2).padStart(2,"0");
+      el.classList.toggle("warn", left <= 5*60000);
+    }
+    if(left<=0){ stopClock(); toast("انتهى الوقت — بنصحّح إجاباتك"); finishExam(); }
+  };
+  tick();
+  clockH = setInterval(tick, 1000);
+}
+function stopClock(){ if(clockH){ clearInterval(clockH); clockH=null; } }
+
+/* ================== شاشة البداية ================== */
+function startScreen(){
+  stopClock(); state.deadline=0; state.view="start"; showHero(true);
+  app.innerHTML = `
+  <div class="pad">
+    <h2 class="sec">ابدأ الاختبار</h2>
+    <p class="sub">اكتب اسمك، اختار الاختبار، واضغط ابدأ. الأسئلة كلها اختيار من متعدد أو صح وغلط، وفي آخر الاختبار يطلع لك كارت فيه درجتك تقدر تشاركه.</p>
+    <label class="lbl" for="nm">اسم الطالب</label>
+    <input class="inp" id="nm" placeholder="اكتب اسمك هنا" value="${esc(state.name)}" autocomplete="off" maxlength="40">
+    <p class="hint">اكتب اسمك بالكامل — الاسم واسم الأب.</p>
+    <div class="exams" id="exs">
+      ${EXAMS.map(e=>`<div class="exwrap"><button class="ex ${state.examId===e.id?"on":""}" data-e="${e.id}">
+        <b>${esc(e.title)}</b><span>${ar(itemsOf(e).length)} سؤالًا · ${ar(e.sections.reduce((a,s)=>a+s.marks,0))} درجة</span></button>
+        <button class="exw" data-w="${e.id}">📝 الأسئلة المقالية (${ar(e.written.length)}) + الإجابات النموذجية</button></div>`).join("")}
+    </div>
+    <button class="btn" id="go" ${(!state.name.trim()||!state.examId)?"disabled":""}>ابدأ الاختبار</button>
+    ${VIDEO_URL?`<a class="btn gold" id="vid" href="${esc(VIDEO_URL)}" target="_blank" rel="noopener">▶ فيديو المراجعة</a><p class="hint" style="margin:8px 0 0">الفيديو بيشرح الاختبارات الخمسة كلها — ٣٠ دقيقة</p>`:""}
+    <div class="row2">
+      <button class="btn ghost sm" id="lb">🏆 لوحة الشرف</button>
+      <button class="btn ghost sm" id="how">إزاي أستخدم الموقع</button>
+    </div>
+    <p class="hint">امتحانات تفاعلية على منهج مراجعة نصف العام — تكنولوجيا المعلومات والاتصالات — الصف الثاني الإعدادي. ٥ اختبارات، ومدة الاختبار ٣٠ دقيقة، ومع كل اختبار الأسئلة المقالية وإجاباتها النموذجية.</p>
+  </div>`;
+  $("#nm").addEventListener("input", e=>{ state.name=e.target.value; $("#go").disabled = !(state.name.trim() && state.examId); });
+  app.querySelectorAll(".ex").forEach(b=>b.onclick=()=>{ state.examId=b.dataset.e; startScreen(); });
+  app.querySelectorAll("[data-w]").forEach(b=>b.onclick=()=>writtenScreen(b.dataset.w));
+  $("#go").onclick = ()=>{ if(!state.name.trim()||!state.examId) return;
+    state.answers={}; state.revealed={}; state.i=0; state.result=null; state.deadline=0; quizScreen(); };
+  $("#lb").onclick = ()=> leaderboardScreen("all");
+  $("#how").onclick = ()=> howScreen();
+}
+
+
+function writtenScreen(id){
+  state.view="written"; showHero(false);
+  const ex = examById(id);
+  app.innerHTML = `<div class="pad">
+    <h2 class="sec">الأسئلة المقالية — ${esc(ex.title)}</h2>
+    <p class="sub">السؤال الثالث في الكراسة — الإجابات النموذجية من ورقة الإجابة. الأسئلة دي للقراءة والمراجعة، مش محسوبة في الدرجة.</p>
+    <div class="review">
+      ${ex.written.map((w,i)=>`<div class="rvi"><div class="rvq">${ar(i+1)}) ${esc(w.q)}</div>
+        <div class="rva"><b>الإجابة النموذجية:</b> ${esc(w.a)}</div></div>`).join("")}
+    </div>
+    <button class="btn" id="back">رجوع للاختبارات</button>
+  </div>`;
+  $("#back").onclick = ()=> startScreen();
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function howScreen(){
+  state.view="how"; showHero(true);
+  app.innerHTML = `
+  <div class="pad">
+    <h2 class="sec">إزاي أستخدم الموقع</h2>
+    <div class="review">
+      <div class="rvi" style="border-top:0">
+        <div class="rvq">١) اكتب اسمك</div>
+        اكتب اسمك بالكامل في الخانة، عشان يظهر في كارت النتيجة ولوحة الشرف.
+      </div>
+      <div class="rvi">
+        <div class="rvq">٢) اختار الاختبار</div>
+        فيه ٥ اختبارات على منهج الترم الأول. اضغط على الاختبار اللي عايز تحله.
+      </div>
+      <div class="rvi">
+        <div class="rvq">٣) جاوب سؤال سؤال</div>
+        كل سؤال له إجابة واحدة صح. لو الإجابة غلط، الموقع بيوريك الإجابة الصحيحة على طول.
+      </div>
+      <div class="rvi">
+        <div class="rvq">٤) صحّح وطلع كارتك</div>
+        بعد آخر سؤال اضغط «صحّح الاختبار» — تطلع لك درجتك من ١٥، وتقدر تحمّل كارت النتيجة أو تشاركه.
+      </div>
+      <div class="rvi">
+        <div class="rvq">٥) لوحة الشرف</div>
+        شوف أعلى الدرجات في كل اختبار أو في كل الاختبارات مع بعض.
+      </div>
+      ${VIDEO_URL?`<div class="rvi"><div class="rvq">٦) فيديو المراجعة</div>فيه فيديو عربي بيشرح نفس أسئلة الاختبارات — تقدر تفتحه من زرار «فيديو المراجعة» في الصفحة الأولى.</div>`:""}
+    </div>
+    <button class="btn" id="back">تمام، رجعني</button>
+  </div>`;
+  $("#back").onclick = startScreen;
+}
+
+/* ================== شاشة الاختبار ================== */
+function quizScreen(){
+  state.view="quiz"; showHero(false);
+  const exam = examById(state.examId);
+  const items = itemsOf(exam);
+  const cur = items[state.i], s = cur.s, it = cur.it;
+  const val = state.answers[cur.key];
+  const revealed = !!state.revealed[cur.key];
+  const showAns = revealed && !isRight(it,s,val);
+  const pct = Math.round(state.i/items.length*100);
+
+  let body = "";
+  if(s.t==="tf"){
+    body = `
+      <div class="qtext">${esc(it.q)}</div>
+      <div class="opts">
+        <button class="opt big ${val==="T"?"on":""} ${revealed&&it.ans==="T"?"right":""}" data-v="T">✓ صح</button>
+        <button class="opt big ${val==="F"?"on":""} ${revealed&&it.ans==="F"?"right":""}" data-v="F">✗ غلط</button>
+      </div>`;
+  } else {
+    body = `
+      <div class="qtext">${esc(it.q)}</div>
+      <div class="opts">
+        ${it.opts.map((o,i)=>`<button class="opt ${String(val)===String(i)?"on":""} ${revealed&&+it.ans===i?"right":""}" data-v="${i}"><span class="k">${LETTERS[i]||i}</span>${esc(o)}</button>`).join("")}
+      </div>`;
+  }
+
+  app.innerHTML = `
+    <div class="qtop">
+      <span class="exn">${esc(exam.title)}</span>
+      <span>${ar(state.i+1)} / ${ar(items.length)}</span>
+      <span class="clock" id="clock">⏱ 30:00</span>
+    </div>
+    <div class="pbar"><i style="width:${pct}%"></i></div>
+    <div class="sect">
+      <span class="badge">${esc(s.ar)} · ${markWord(s.marks)}</span>
+      <h3>${esc(s.title)}</h3>
+      <div class="en">${markWord(itemMarks(s))} للسؤال</div>
+    </div>
+    <div class="qbox">${body}</div>
+    ${showAns?`<div class="revealbox"><b>الإجابة الصحيحة:</b> ${esc(correctText(s,it))}</div>`:""}
+    <div class="nav">
+      <button class="btn ghost" id="prev" ${state.i===0?"disabled":""}>السابق</button>
+      <button class="btn" id="next">${state.i===items.length-1?"صحّح الاختبار":"التالي"}</button>
+    </div>`;
+
+  app.querySelectorAll("[data-v]").forEach(b=>b.onclick=()=>{ state.answers[cur.key]=b.dataset.v; quizScreen(); });
+  $("#prev").onclick = ()=>{ if(state.i>0){ state.i--; quizScreen(); } };
+  $("#next").onclick = ()=>{
+    const v = state.answers[cur.key];
+    if(!state.revealed[cur.key] && !isRight(it,s,v)){
+      state.revealed[cur.key]=true; quizScreen(); window.scrollTo({top:0,behavior:"smooth"}); return;
+    }
+    if(state.i < items.length-1){ state.i++; quizScreen(); window.scrollTo({top:0,behavior:"smooth"}); }
+    else finishExam();
+  };
+  startClock();
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+/* ================== التصحيح ================== */
+function gradeExam(){
+  const exam = examById(state.examId);
+  let score=0, max=0, correct=0, total=0; const rows=[];
+  exam.sections.forEach((s,si)=>{
+    let secScore=0;
+    s.items.forEach((it,ii)=>{
+      const v = state.answers[si+"-"+ii];
+      const m = itemMarks(s);
+      if(isRight(it,s,v)){ secScore+=m; correct++; }
+      total++;
+    });
+    max += s.marks; score += secScore;
+    rows.push({ar:s.ar, got:Math.round(secScore*100)/100, max:s.marks});
+  });
+  return {score:Math.round(score*100)/100, max, correct, total, rows};
+}
+
+async function finishExam(){
+  stopClock();
+  const r = gradeExam();
+  r.name = state.name.trim().slice(0,40);
+  r.examId = state.examId;
+  r.examTitle = examById(state.examId).title;
+  r.when = new Date().toISOString();
+  state.result = r;
+  resultScreen();
+  if(API){
+    try{
+      const res = await api({action:"save", name:r.name, exam:PREFIX+r.examId, title:r.examTitle,
+        score:r.score, max:r.max, correct:r.correct, total:r.total});
+      if(res && res.ok && res.id){ r.id = res.id; }
+    }catch(e){}
+  }
+  resultScreen();
+}
+
+/* ================== كارت النتيجة ================== */
+const cardAr = v => String(v).replace(/\d/g, d=>AR[+d]);
+function drawCard(r){
+  const W=1080,H=1350, c=document.createElement("canvas");
+  c.width=W; c.height=H;
+  const x=c.getContext("2d");
+  const g=x.createLinearGradient(0,0,W,H); g.addColorStop(0,"#2a6b3c"); g.addColorStop(.55,"#1d4d2b"); g.addColorStop(1,"#12351c");
+  x.fillStyle=g; x.fillRect(0,0,W,H);
+  x.globalAlpha=.07; x.fillStyle="#ffffff";
+  for(let i=0;i<26;i++){ x.beginPath(); x.arc((i*137)%W,(i*211)%H,46+(i%4)*18,0,Math.PI*2); x.fill(); }
+  x.globalAlpha=1;
+  x.strokeStyle="#3fae63"; x.lineWidth=8; x.strokeRect(34,34,W-68,H-68);
+  x.strokeStyle="#f2b23a"; x.lineWidth=2; x.strokeRect(56,56,W-112,H-112);
+  const cx=W/2, cy=190, R=86;
+  x.textAlign="center"; x.textBaseline="alphabetic";
+  x.fillStyle="#ffd98a"; x.font="bold 26px 'Noto Kufi Arabic', 'Segoe UI', Tahoma, sans-serif";
+  x.fillText("كارت نتيجة", cx, 196);
+  x.fillStyle="#ffffff"; x.font="bold 50px 'Noto Kufi Arabic', 'Segoe UI', Tahoma, sans-serif";
+  x.fillText("أخبار قرية شدموه لحظة بلحظة", cx, 262);
+  x.strokeStyle="rgba(23,184,176,.8)"; x.lineWidth=2; x.beginPath(); x.moveTo(240,410); x.lineTo(W-240,410); x.stroke();
+  x.fillStyle="#ffffff"; x.font="bold 66px 'Noto Kufi Arabic','Segoe UI', Tahoma, sans-serif";
+  const nm = r.name || "طالب";
+  x.fillText(nm.length>22 ? nm.slice(0,22)+"…" : nm, cx, 556);
+  x.fillStyle="#bfe9e6"; x.font="24px 'Noto Kufi Arabic','Segoe UI', Tahoma, sans-serif";
+  x.fillText(r.examTitle || "", cx, 604);
+  x.fillStyle="#bfe9e6"; x.font="22px 'Noto Kufi Arabic','Segoe UI', Tahoma, sans-serif";
+  x.fillText("تكنولوجيا المعلومات والاتصالات — الصف الخامس الابتدائي — الترم الأول", cx, 646);
+
+  // دائرة الدرجة
+  const ccx=cx, ccy=880, r0=170;
+  x.beginPath(); x.arc(ccx,ccy,r0+14,0,Math.PI*2); x.fillStyle="rgba(255,255,255,.08)"; x.fill();
+  x.lineWidth=18; x.strokeStyle="rgba(255,255,255,.18)";
+  x.beginPath(); x.arc(ccx,ccy,r0,0,Math.PI*2); x.stroke();
+  const frac = r.max? Math.max(0,Math.min(1,r.score/r.max)) : 0;
+  x.strokeStyle="#3fae63"; x.lineWidth=18; x.lineCap="round";
+  x.beginPath(); x.arc(ccx,ccy,r0,-Math.PI/2,-Math.PI/2+frac*Math.PI*2); x.stroke();
+  x.fillStyle="#ffffff"; x.font="bold 116px 'Segoe UI', Tahoma, sans-serif";
+  x.fillText(cardAr(r.score), ccx, ccy+30);
+  x.fillStyle="#bfe9e6"; x.font="bold 34px 'Segoe UI', Tahoma, sans-serif";
+  x.fillText("من " + cardAr(r.max), ccx, ccy+86);
+
+  x.fillStyle="#ffd98a"; x.font="bold 30px 'Noto Kufi Arabic','Segoe UI', Tahoma, sans-serif";
+  x.fillText("حلّ صح " + cardAr(r.correct) + " من " + cardAr(r.total) + " سؤال", cx, 1120);
+  const pctv = r.max? Math.round(r.score/r.max*100) : 0;
+  x.fillStyle="#ffffff"; x.font="bold 26px 'Noto Kufi Arabic','Segoe UI', Tahoma, sans-serif";
+  x.fillText(cardAr(pctv) + "%", cx, 1168);
+  x.strokeStyle="rgba(23,184,176,.55)"; x.lineWidth=1.5; x.beginPath(); x.moveTo(200,1210); x.lineTo(W-200,1210); x.stroke();
+  x.fillStyle="#bfe9e6"; x.font="20px 'Noto Kufi Arabic','Segoe UI', Tahoma, sans-serif";
+  x.fillText("تنفيذ أبو القاسم", cx, 1258);
+  const d = new Date(r.when||Date.now());
+  x.fillStyle="#8fd6d1"; x.font="18px 'Segoe UI', Tahoma, sans-serif";
+  x.fillText(d.toLocaleDateString("ar-EG"), cx, 1300);
+  return c;
+}
+
+function cardLink(r){
+  const base = location.origin + location.pathname;
+  return r.id ? base + "?r=" + encodeURIComponent(r.id) : base;
+}
+
+/* ================== شاشة النتيجة ================== */
+function resultScreen(){
+  stopClock(); state.view="result"; showHero(false);
+  const r = state.result;
+  const exam = examById(r.examId);
+  const review = [];
+  exam.sections.forEach((s,si)=>s.items.forEach((it,ii)=>{
+    const v = state.answers[si+"-"+ii];
+    if(!isRight(it,s,v)) review.push({q:it.q, mine:(v==null||v==="")?"— (فاضية)":(s.t==="tf"?(v==="T"?"صح":"غلط"):LETTERS[+v]+") "+it.opts[+v]), ans:correctText(s,it)});
+  }));
+  app.innerHTML = `
+  <div class="pad">
+    <div class="scorewrap">
+      <div class="scorebig">${ar(r.score)}<small> من ${ar(r.max)}</small></div>
+      <div class="scoresub">حلّ صح ${ar(r.correct)} من ${ar(r.total)} سؤال · ${esc(exam.title)}</div>
+    </div>
+    <div class="breakdown">
+      ${r.rows.map(x=>`<div class="brow"><b>${esc(x.ar)}</b><span class="m ${x.got<x.max?"bad":""}">${ar(x.got)} من ${ar(x.max)}</span></div>`).join("")}
+    </div>
+    ${review.length?`<div class="review">
+      <div class="rvh">مراجعة الأسئلة الغلط (${ar(review.length)})</div>
+      ${review.map(x=>`<div class="rvi">
+        <div class="rvq">${esc(x.q)}</div>
+        <div class="rvm">إجابتك: ${esc(x.mine)}</div>
+        <div class="rva">الإجابة الصحيحة: ${esc(x.ans)}</div>
+      </div>`).join("")}
+    </div>`:`<div class="review"><div class="rvh">ما شاء الله — كل الإجابات صح 🎉</div></div>`}
+    <div style="margin-top:16px" id="cardholder"></div>
+    <div class="row2">
+      <button class="btn gold sm" id="dl">⬇ حمّل الكارت</button>
+      <button class="btn sm" id="sh">📤 شارك الكارت</button>
+    </div>
+    <div id="linkwrap"></div>
+    <div class="row2">
+      <button class="btn ghost sm" id="lb">🏆 لوحة الشرف</button>
+      <button class="btn ghost sm" id="again">اختبار تاني</button>
+    </div>
+  </div>`;
+  const canvas = drawCard(r);
+  canvas.style.width="100%";
+  $("#cardholder").appendChild(canvas);
+  const link = cardLink(r);
+  $("#dl").onclick = ()=>{
+    try{
+      const a=document.createElement("a");
+      a.href=canvas.toDataURL("image/png");
+      a.download = "نتيجة-" + (r.name||"طالب").replace(/\s+/g,"-") + ".png";
+      document.body.appendChild(a); a.click(); a.remove();
+      toast("الكارت اتحفظ في التنزيلات");
+    }catch(e){ toast("مش قادر يحمّل — اضغط على الصورة مطوّل واحفظها"); }
+  };
+  $("#sh").onclick = async ()=>{
+    try{
+      const blob = await new Promise(res=>canvas.toBlob(res,"image/png"));
+      const file = new File([blob], "result.png", {type:"image/png"});
+      const txt = (r.name||"") + " — " + r.score + "/" + r.max + " · " + r.examTitle + "\nأخبار قرية شدموه لحظة بلحظة\n" + link;
+      if(navigator.canShare && navigator.canShare({files:[file]})){
+        await navigator.share({files:[file], title:"نتيجتي في تكنولوجيا المعلومات", text:txt});
+      } else if(navigator.share){
+        await navigator.share({title:"نتيجتي", text:txt, url:link});
+      } else {
+        $("#dl").click();
+        try{ await navigator.clipboard.writeText(link); toast("الكارت اتحفظ واللينك اتنسخ"); }
+        catch(e){ toast("نزّل الكارت وشاركه في تعليق على البوست"); }
+      }
+    }catch(e){ toast("المشاركة اتلغت"); }
+  };
+  $("#lb").onclick = ()=> leaderboardScreen(r.examId);
+  $("#again").onclick = ()=>{ state.answers={}; state.revealed={}; state.i=0; state.result=null; state.examId=""; state.deadline=0; startScreen(); };
+  if(r.id) $("#linkwrap").innerHTML = `<div class="linkbox">${esc(link)}</div>`;
+}
+
+/* ================== لوحة الشرف ================== */
+async function leaderboardScreen(examId){
+  state.view="lb"; showHero(false);
+  const wantAll = examId==="all";
+  const cur = examById(examId || state.examId) || EXAMS[0];
+  const optsHtml = `<option value="all" ${wantAll?"selected":""}>كل الاختبارات (مجمّع)</option>` +
+    EXAMS.map(e=>`<option value="${e.id}" ${!wantAll&&e.id===cur.id?"selected":""}>${esc(e.title)}</option>`).join("");
+  app.innerHTML = `
+  <div class="lbhead">
+    <div class="lbtitle">★ لوحة الشرف</div>
+    <div class="lbsub">تكنولوجيا المعلومات والاتصالات · الصف الخامس الابتدائي · الترم الأول · أخبار قرية شدموه لحظة بلحظة</div>
+  </div>
+  <div class="pad">
+    <select class="lbsel" id="lbsel">${optsHtml}</select>
+    <div class="lbcur" id="lbcur"></div>
+    <div class="podium" id="podium"></div>
+    <div class="lbpanel" id="lbpanel">
+      <div class="lbpanel-h"><span>الترتيب</span><span>الطالب</span><span>الدرجة</span></div>
+      <div class="lboard" id="lb"><div class="empty"><span class="spin"></span> بجيب النتائج…</div></div>
+    </div>
+    <div class="lbnote" id="lbnote">أعلى 20 نتيجة · والاسم اللي الطالب بيكتبه هو اللي بيظهر هنا.</div>
+    <button class="btn ghost" id="back">رجوع</button>
+  </div>`;
+  $("#back").onclick = ()=> state.result? resultScreen() : startScreen();
+  $("#lbsel").onchange = e => leaderboardScreen(e.target.value);
+
+  const pod=$("#podium"), box=$("#lb"), panel=$("#lbpanel"), head=$("#lbcur"), note=$("#lbnote");
+  const zero = ()=>`<div class="empty" style="padding:24px 8px">
+      <div style="font-size:34px;color:#f2b23a">★</div>
+      <div style="font-weight:900;color:#1d4d2b;font-size:17px;margin:8px 0 6px">لسه مفيش نتائج</div>
+      <div style="font-size:13px;line-height:1.8">كن أول واحد على اللوحة — امتحن وطلع كارتك.</div>
+    </div>`;
+
+  const renderExam = (rows, ex)=>{
+    const mks = ex.sections.reduce((a,s)=>a+s.marks,0);
+    head.innerHTML = `<b>${esc(ex.title)}</b><br><span class="lbunit">${ar(mks)} درجة · ${ar(itemsOf(ex).length)} سؤالًا</span>`;
+    const clean = (rows||[]).filter(r=>!BLOCKED_IDS.includes(r.id)).slice(0,20);
+    if(!clean.length){ panel.style.display="none"; pod.style.display="block"; pod.style.minHeight="0"; pod.innerHTML=""; box.innerHTML=""; note.innerHTML=zero(); return; }
+    panel.style.display=""; pod.style.display=""; pod.style.minHeight=""; note.innerHTML = "أعلى 20 نتيجة · والاسم اللي الطالب بيكتبه هو اللي بيظهر هنا.";
+    const top = clean.slice(0,3);
+    pod.innerHTML = [0,1,2].filter(k=>top[k]).map(k=>`
+      <div class="pod p${k+1}">
+        <div class="pmedal">${ar(k+1)}</div>
+        <div class="pname">${esc(top[k].name)}</div>
+        <div class="pscore"><bdi>${ar(top[k].score)}</bdi> من <bdi>${ar(top[k].max)}</bdi></div>
+      </div>`).join("");
+    box.innerHTML = clean.map((x,i)=>`
+      <div class="lrow ${i===0?"g1":i===1?"g2":i===2?"g3":""}">
+        <div class="rk">${ar(i+1)}</div>
+        <div class="nm">${esc(x.name)}</div>
+        <div class="sc">${ar(x.score)} من ${ar(x.max)}</div>
+      </div>`).join("");
+  };
+
+  const renderAll = rows=>{
+    head.innerHTML = `<b>كل الاختبارات</b><br><span class="lbunit">مجموع درجات الطالب في الاختبارات اللي حلّها</span>`;
+    const byName = new Map();
+    (rows||[]).filter(r=>!BLOCKED_IDS.includes(r.id)).forEach(r=>{
+      const nm = String(r.name||"").trim().replace(/\s+/g," ");
+      const key = nm.toLowerCase(); if(!key) return;
+      if(!byName.has(key)) byName.set(key,{name:nm,score:0,max:0,n:0});
+      const o = byName.get(key); o.score += Number(r.score)||0; o.max += Number(r.max)||0; o.n++;
+    });
+    const list = [...byName.values()].sort((a,b)=> b.score-a.score || b.n-a.n);
+    if(!list.length){ panel.style.display="none"; pod.style.display="block"; pod.style.minHeight="0"; pod.innerHTML=""; box.innerHTML=""; note.innerHTML=zero(); return; }
+    panel.style.display=""; pod.style.display=""; pod.style.minHeight=""; note.innerHTML = "مجموع الدرجات لكل طالب في كل الاختبارات اللي حلّها · أعلى 20.";
+    const top = list.slice(0,3);
+    pod.innerHTML = [0,1,2].filter(k=>top[k]).map(k=>`
+      <div class="pod p${k+1}">
+        <div class="pmedal">${ar(k+1)}</div>
+        <div class="pname">${esc(top[k].name)}</div>
+        <div class="pscore"><bdi>${ar(Math.round(top[k].score*10)/10)}</bdi> درجة</div>
+      </div>`).join("");
+    box.innerHTML = list.slice(0,20).map((x,i)=>`
+      <div class="lrow ${i===0?"g1":i===1?"g2":i===2?"g3":""}">
+        <div class="rk">${ar(i+1)}</div>
+        <div class="nm">${esc(x.name)}<div class="ex2">${ar(x.n)} اختبار</div></div>
+        <div class="sc">${ar(Math.round(x.score*10)/10)}</div>
+      </div>`).join("");
+  };
+
+  try{
+    const res = await api({action:"all"});
+    const rows = (res && res.rows) || [];
+    const mine = rows.filter(r=>String(r.exam||"").startsWith(PREFIX));
+    if(wantAll) renderAll(mine);
+    else renderExam(mine.filter(r=>r.exam===PREFIX+cur.id), cur);
+  }catch(e){
+    box.innerHTML = `<div class="empty">مش قادر أجيب النتائج دلوقتي — اتأكد من النت وجرب تاني.</div>`;
+  }
+}
+
+/* ================== كارت مشترك ================== */
+async function sharedCard(id){
+  state.view="shared"; showHero(false);
+  app.innerHTML = `<div class="pad"><div class="empty"><span class="spin"></span> بجيب الكارت…</div></div>`;
+  let r=null;
+  try{ const res = await api({action:"result", id}); if(res && res.ok) r = res.r; }catch(e){}
+  if(!r){
+    app.innerHTML = `<div class="pad"><h2 class="sec">الكارت مش موجود</h2>
+      <p class="sub">اللينك ده مش شغال أو الكارت اتشال. تقدر تعمل اختبار وتطلع كارتك انت.</p>
+      <button class="btn" id="go">ادخل الاختبارات</button></div>`;
+    $("#go").onclick = startScreen; return;
+  }
+  const r2 = {name:r.name, score:r.score, max:r.max, correct:r.correct, total:r.total, examTitle:r.title, when:r.ts};
+  app.innerHTML = `<div class="pad">
+      <div id="cardholder"></div>
+      <button class="btn" id="go">اعمل الاختبار وطلّع كارتك</button>
+      <button class="btn ghost sm" id="lb">🏆 لوحة الشرف</button>
+    </div>`;
+  const canvas = drawCard(r2); canvas.style.width="100%"; $("#cardholder").appendChild(canvas);
+  $("#go").onclick = startScreen;
+  $("#lb").onclick = ()=> leaderboardScreen("all");
+}
+
+/* ================== تشغيل ================== */
+(function boot(){
+  const ci=document.getElementById("crestimg"); if(ci) ci.src=LOGO;
+  const p = new URLSearchParams(location.search);
+  const id = p.get("r");
+  if(id) sharedCard(id); else startScreen();
+})();
+</script>
+</body>
+</html>
