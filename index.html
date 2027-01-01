@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#1d4d2b">
-<title>امتحانات تكنولوجيا المعلومات والاتصالات — الصف الثاني الإعدادي</title>
+<title>امتحانات مادة الحاسب الآلي — الصف الثاني الإعدادي</title>
 <style>
 :root{
   --teal:#1d4d2b; --teal-2:#2a6b3c; --teal-deep:#12351c; --teal-ink:#1d4d2b;
@@ -164,11 +164,11 @@ canvas{max-width:100%;height:auto;border-radius:14px;box-shadow:var(--shadow);di
     <div class="brand">
       <div>
         <h1>أخبار قرية شدموه لحظة بلحظة</h1>
-        <p>مراجعة نصف العام · تكنولوجيا المعلومات والاتصالات</p>
+        <p>مراجعة نصف العام · مادة الحاسب الآلي</p>
       </div>
     </div>
     <div class="hero" id="hero">
-      <h2>امتحانات <span class="hl">تكنولوجيا المعلومات والاتصالات</span></h2>
+      <h2>امتحانات <span class="hl">مادة الحاسب الآلي</span></h2>
       <p class="lead"><span>الصف الثاني الإعدادي — مراجعة نصف العام.</span><span>٥ اختبارات · ٨ أسئلة بدرجات · والأسئلة المقالية كاملة.</span></p>
     </div>
     <div id="app"></div>
@@ -183,7 +183,7 @@ const LOGO = "";
 const API = "https://script.google.com/macros/s/AKfycbyCrE_YLEtNYGK6YIkTnPhSLc2aWftGP77FECvY-7zoIg-bVzqhSAFilAdNg8b4-Qe9Yw/exec";
 const PREFIX = "ictp2-";
 const EXAM_MINUTES = 30;
-const VIDEO_URL = "https://gofile.io/d/ey7CpkQa";
+const VIDEO_URL = "https://gofile.io/d/7qcUNtFo";
 const EXAMS = [
  {
   "id": "e1",
@@ -771,12 +771,12 @@ function startScreen(){
         <button class="exw" data-w="${e.id}">الأسئلة المقالية وإجاباتها النموذجية</button></div>`).join("")}
     </div>
     <button class="btn" id="go" ${(!state.name.trim()||!state.examId)?"disabled":""}>ابدأ الاختبار</button>
-    ${VIDEO_URL?`<a class="btn gold" id="vid" href="${esc(VIDEO_URL)}" target="_blank" rel="noopener">▶ فيديو المراجعة</a><p class="hint" style="margin:8px 0 0">الفيديو بيشرح الاختبارات الخمسة كلها — ٢٨:١٨ دقيقة</p>`:""}
+    ${VIDEO_URL?`<a class="btn gold" id="vid" href="${esc(VIDEO_URL)}" target="_blank" rel="noopener">▶ فيديو المراجعة</a><p class="hint" style="margin:8px 0 0">الفيديو بيشرح الاختبارات الخمسة كلها — ٢٩:٥٦ دقيقة</p>`:""}
     <div class="row2">
       <button class="btn ghost sm" id="lb">🏆 لوحة الشرف</button>
       <button class="btn ghost sm" id="how">إزاي أستخدم الموقع</button>
     </div>
-    <p class="hint">امتحانات تفاعلية على منهج مراجعة نصف العام — تكنولوجيا المعلومات والاتصالات — الصف الثاني الإعدادي. ٥ اختبارات، ومدة الاختبار ٣٠ دقيقة، ومع كل اختبار الأسئلة المقالية وإجاباتها النموذجية.</p>
+    <p class="hint">امتحانات تفاعلية على منهج مراجعة نصف العام — مادة الحاسب الآلي — الصف الثاني الإعدادي. ٥ اختبارات، ومدة الاختبار ٣٠ دقيقة، ومع كل اختبار الأسئلة المقالية وإجاباتها النموذجية.</p>
   </div>`;
   $("#nm").addEventListener("input", e=>{ state.name=e.target.value; $("#go").disabled = !(state.name.trim() && state.examId); });
   app.querySelectorAll(".ex").forEach(b=>b.onclick=()=>{ state.examId=b.dataset.e; startScreen(); });
@@ -960,7 +960,7 @@ function drawCard(r){
   x.fillStyle="#bfe9e6"; x.font="24px 'Noto Kufi Arabic','Segoe UI', Tahoma, sans-serif";
   x.fillText(r.examTitle || "", cx, 604);
   x.fillStyle="#bfe9e6"; x.font="22px 'Noto Kufi Arabic','Segoe UI', Tahoma, sans-serif";
-  x.fillText("تكنولوجيا المعلومات والاتصالات — الصف الخامس الابتدائي — الترم الأول", cx, 646);
+  x.fillText("مادة الحاسب الآلي — الصف الخامس الابتدائي — الترم الأول", cx, 646);
 
   // دائرة الدرجة
   const ccx=cx, ccy=880, r0=170;
@@ -1051,7 +1051,7 @@ function resultScreen(){
       const file = new File([blob], "result.png", {type:"image/png"});
       const txt = (r.name||"") + " — " + r.score + "/" + r.max + " · " + r.examTitle + "\nأخبار قرية شدموه لحظة بلحظة\n" + link;
       if(navigator.canShare && navigator.canShare({files:[file]})){
-        await navigator.share({files:[file], title:"نتيجتي في تكنولوجيا المعلومات", text:txt});
+        await navigator.share({files:[file], title:"نتيجتي في مادة الحاسب الآلي", text:txt});
       } else if(navigator.share){
         await navigator.share({title:"نتيجتي", text:txt, url:link});
       } else {
@@ -1076,7 +1076,7 @@ async function leaderboardScreen(examId){
   app.innerHTML = `
   <div class="lbhead">
     <div class="lbtitle">★ لوحة الشرف</div>
-    <div class="lbsub">تكنولوجيا المعلومات والاتصالات · الصف الخامس الابتدائي · الترم الأول · أخبار قرية شدموه لحظة بلحظة</div>
+    <div class="lbsub">مادة الحاسب الآلي · الصف الخامس الابتدائي · الترم الأول · أخبار قرية شدموه لحظة بلحظة</div>
   </div>
   <div class="pad">
     <select class="lbsel" id="lbsel">${optsHtml}</select>
