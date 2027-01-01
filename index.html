@@ -183,7 +183,7 @@ const LOGO = "";
 const API = "https://script.google.com/macros/s/AKfycbyCrE_YLEtNYGK6YIkTnPhSLc2aWftGP77FECvY-7zoIg-bVzqhSAFilAdNg8b4-Qe9Yw/exec";
 const PREFIX = "ictp2-";
 const EXAM_MINUTES = 30;
-const VIDEO_URL = "";
+const VIDEO_URL = "https://gofile.io/d/ey7CpkQa";
 const EXAMS = [
  {
   "id": "e1",
@@ -771,7 +771,7 @@ function startScreen(){
         <button class="exw" data-w="${e.id}">الأسئلة المقالية وإجاباتها النموذجية</button></div>`).join("")}
     </div>
     <button class="btn" id="go" ${(!state.name.trim()||!state.examId)?"disabled":""}>ابدأ الاختبار</button>
-    ${VIDEO_URL?`<a class="btn gold" id="vid" href="${esc(VIDEO_URL)}" target="_blank" rel="noopener">▶ فيديو المراجعة</a><p class="hint" style="margin:8px 0 0">الفيديو بيشرح الاختبارات الخمسة كلها — ٣٠ دقيقة</p>`:""}
+    ${VIDEO_URL?`<a class="btn gold" id="vid" href="${esc(VIDEO_URL)}" target="_blank" rel="noopener">▶ فيديو المراجعة</a><p class="hint" style="margin:8px 0 0">الفيديو بيشرح الاختبارات الخمسة كلها — ٢٨:١٨ دقيقة</p>`:""}
     <div class="row2">
       <button class="btn ghost sm" id="lb">🏆 لوحة الشرف</button>
       <button class="btn ghost sm" id="how">إزاي أستخدم الموقع</button>
